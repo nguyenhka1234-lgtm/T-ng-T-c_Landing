@@ -51,7 +51,7 @@ p { text-wrap: pretty; }
 .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 
 /* Kiểu chữ dùng chung cho tiêu đề và số lớn: Archivo 800 Italic */
-.display, .h2, .h3, .cnum, .mega, .fig__n, .spec__n, .flow__n, .gate__k, .keymsg, .foot__slogan, .bar__val, .dp__val b, .aside-stat b, .facts b, .req b, .tk__n {
+.display, .h2, .h3, .cnum, .mega, .fig__n, .spec__n, .flow__n, .flow__l, .flow__r, .gate__k, .keymsg, .foot__slogan, .bar__val, .dp__val b, .aside-stat b, .facts b, .req b, .tk__n {
   font-family: var(--font-display); font-style: italic; font-weight: 800; font-synthesis: none;
 }
 
@@ -120,6 +120,8 @@ p { text-wrap: pretty; }
 .beat--tint { background: var(--chalk-fade); }
 .beat--flush { padding-bottom: calc(var(--sec-y) * 0.7); }
 .head { margin-bottom: clamp(44px, 5.5vw, 88px); }
+/* Đầu chương 03: khoảng dưới ngắn hơn để chuỗi A-T-A-R nằm trọn một màn hình 1280×720 */
+.head--snug { margin-bottom: clamp(var(--space-5), 3.5vw, var(--space-7)); }
 .head--open { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(var(--space-3), 2.6vw, 44px); align-items: start; }
 .head--split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: end; }
 .cnum { font-size: clamp(3rem, 7.4vw, 7.5rem); line-height: 0.92; letter-spacing: -0.02em; color: var(--color-azur); }
@@ -257,20 +259,27 @@ p { text-wrap: pretty; }
 /* ---------- Chương 03 ---------- */
 .facts { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); font-size: var(--t-lead); color: var(--color-muted); }
 .facts b { margin-right: var(--space-2); font-size: clamp(1.75rem, 3vw, 2.75rem); color: var(--color-head); }
-/* A-T-A-R: chuỗi phép nhân. Dưới 960 px xếp dọc, từ 960 px nằm trên một hàng */
-.flow { --fn: clamp(2.25rem, 4vw, 4rem); margin-top: clamp(56px, 7vw, 104px); display: grid; gap: var(--space-3); }
+/* A-T-A-R: chuỗi phép nhân có tên mô hình. Chữ cái A, T, A, R to giữa các số để người xem nhận ra mô hình.
+   Dưới 960 px xếp dọc, từ 960 px nằm trên một hàng */
+.atar { margin-top: clamp(28px, 3.2vw, 56px); }
+.atar__title { font-size: clamp(1.625rem, 2.6vw, 2.5rem); }
+.atar__key { margin-top: var(--space-2); font-size: var(--t-body-l); color: var(--color-text); }
+.atar__key b { font-weight: 800; color: var(--color-accent); }
+.flow { --fn: clamp(2.25rem, 3.8vw, 3.75rem); --fk: var(--t-body); margin-top: clamp(var(--space-4), 1.8vw, var(--space-5)); display: grid; gap: var(--space-3); }
 .flow__step { display: flex; flex-direction: column; gap: var(--space-2); }
 .flow__n { font-size: var(--fn); line-height: 0.95; color: var(--color-head); font-variant-numeric: tabular-nums; }
-.flow__step--key .flow__n { font-size: clamp(4rem, 8vw, 8rem); color: var(--color-accent); }
-.flow__k { max-width: 14ch; font-size: var(--t-small); font-weight: 600; line-height: 1.3; color: var(--color-muted); }
-.flow__op { display: flex; align-items: center; gap: var(--space-2); font-weight: 700; color: var(--color-accent); white-space: nowrap; }
+.flow__step--key .flow__n { font-size: clamp(3.75rem, 7.4vw, 7.25rem); color: var(--color-accent); }
+.flow__k { max-width: 16ch; font-size: var(--fk); font-weight: 700; line-height: 1.3; color: var(--color-text); }
+.flow__op { display: flex; align-items: center; gap: var(--space-3); color: var(--color-accent); white-space: nowrap; }
 .flow__op::before { content: ""; width: 28px; height: 2px; background: var(--color-sky); }
+.flow__l { font-size: clamp(2.25rem, 3.4vw, 3.25rem); line-height: 1; }
+.flow__r { font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.1; font-variant-numeric: tabular-nums; }
 @media (min-width: 960px) {
-  /* Nhãn nào cũng cao hai dòng nên các số cùng một chân. Phép nhân nằm giữa chiều cao của số. */
+  /* Nhãn một dòng nên các số cùng một chân. Khối chữ cái và tỉ lệ đứng giữa hai số, chân khối ngang chân số. */
   .flow { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-2); }
   .flow__step { flex: none; }
-  .flow__k { min-height: 2.6em; }
-  .flow__op { display: block; flex: none; font-size: var(--t-body-l); line-height: 1.2; margin-bottom: calc(2.6 * var(--t-small) + var(--space-2) + 0.475 * var(--fn) - 0.6em); }
+  .flow__k { white-space: nowrap; }
+  .flow__op { flex: none; flex-direction: column; gap: var(--space-1); margin-bottom: calc(1.3 * var(--fk) + var(--space-2)); }
   .flow__op::before { display: none; }
 }
 @media (min-width: 1200px) { .flow { gap: var(--space-3); } }
@@ -611,7 +620,7 @@ p { text-wrap: pretty; }
   .hero.beat { break-before: auto; }
   .head, .h2, .h3, .h4 { break-after: avoid; }
   .src, .foot { break-before: avoid; }
-  .split, .figures, .specs, .flow, .gantt-wrap, .reel, figure, .phases, .gates, .waves, .budget, .bullets, .dotplot, .statline, .ladder-wrap, .head, .pin__step,
+  .split, .figures, .specs, .atar, .flow, .gantt-wrap, .reel, figure, .phases, .gates, .waves, .budget, .bullets, .dotplot, .statline, .ladder-wrap, .head, .pin__step,
   .gapmap, .axes, .bars, .npv, .journey, .parts, .changes, .hs, .stack-figs, .takeaways, .team, .ranks, .kpis { break-inside: avoid; }
 
   /* Đoạn ghim khi in: bỏ ghim, mỗi nỗi sợ một hàng, ảnh trái, chữ phải */

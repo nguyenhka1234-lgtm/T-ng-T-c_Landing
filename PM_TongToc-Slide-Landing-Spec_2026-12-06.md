@@ -575,3 +575,11 @@ Báo cáo .docx chưa có phần A đến C1 (phân tích tình hình, SWOT, STP
 - Nhãn "About Tông Tốc", "With Tông Tốc" và chữ nhấn của 2 tiêu đề đổi từ Azur sang Azur Deep để đạt tương phản (Azur trên nền trắng chỉ 2.96:1).
 - Kiểm tra: check_numbers 424 con số khớp. Audit ở 390, 820, 1024, 1440, 1920 không tràn ngang, không chữ đè, tương phản đạt, phím → đủ 32 điểm dừng, đoạn ghim đổi đủ 4 ảnh. Chụp từng điểm dừng ở 1024, 1280, 1366, 1440, 1536, 1920 và hero ở 960, 1100, 1199, 1200. Tắt JavaScript vẫn đủ nội dung. PDF 28 trang.
 - Còn lại: sloplint 3 FAIL (nhãn nhỏ in hoa phía trên tiêu đề 2 trang thương hiệu, giữ theo ảnh mẫu). Ảnh model gốc độ phân giải thấp (634×510) nên trên màn 1920 hơi mềm. Ảnh phối màu tải lười nên chỉ trống trong ảnh chụp toàn trang, khi cuộn tới thì hiện đủ.
+
+## Phần 11. Làm rõ chuỗi A-T-A-R ở slide "Tested with 95 runners" (07/12/2026)
+- Người dùng thấy chuỗi A-T-A-R cũ chữ quá nhỏ và không biết đó là A-T-A-R. Giữ nguyên vị trí (cuối đoạn `tested`, chương 03), không thêm slide mới.
+- Thêm tiêu đề "A-T-A-R forecast, year 1" và dòng giải nghĩa "Awareness, Trial, Availability, Repeat. Concept 2 at 590,000 VND." (chữ cái đầu tô Azur Deep).
+- Giữa các số đặt chữ cái A, T, A, R cỡ lớn (Archivo 800 Italic) kèm tỉ lệ × 30%, × 14.3%, × 60%, × 1.20 (to hơn trước). Nhãn dưới số to và đậm hơn: Buying units, Aware, Try it, First buyers, Pairs in year 1.
+- Đầu chương 03 có khoảng dưới ngắn hơn (`head--snug`), số trong chuỗi nhỏ đi một chút để chuỗi nằm trọn một màn hình từ 1280×720 trở lên và không lấn khung ở 1536, 1920.
+- Ghi chú người nói thêm câu đọc chuỗi từ trái sang phải.
+- Kiểm tra: check_numbers 432 con số khớp. Audit 5 khổ không tràn, không chữ đè, 32 điểm dừng. Đo riêng chuỗi ở 960, 1024, 1100, 1280×720, 1366×768, 1440, 1536, 1600, 1920, 2560: vừa khung ngang, còn ít nhất 41 px dưới đáy màn hình, các khối cách nhau ít nhất 11 px. PDF 28 trang, chuỗi ở trang 9.
