@@ -558,3 +558,20 @@ Báo cáo .docx chưa có phần A đến C1 (phân tích tình hình, SWOT, STP
 - Ghép landing-brand.css và hero-runner.webp của patch vào bản hiện tại (không chép đè index.html cũ của patch).
 - Thêm dải 4 phối màu (cắt từ oke2.png) cuối đoạn design, ghi rõ là concept chưa kiểm chứng với runner.
 - Bản trước khi sửa lưu ở _backup-2026-12-07.
+
+## Phần 9. Hai trang thương hiệu và nền các chương (07/12/2026)
+- Thêm 2 đoạn sau hero theo ảnh mẫu của người dùng: #about (Tông Tốc là tinh thần của sự vươn xa) và #together (Cùng Tông Tốc bứt phá mọi giới hạn, nút tới #product). Lời lấy từ ảnh mẫu, sửa "Tổng" thành "Tông", "hành hơn" thành "nhanh hơn", bỏ nhãn nhỏ in hoa phía trên tiêu đề.
+- Ảnh model: tạo hero-runner-soft.webp (nới nền theo màu mép ảnh, viền trong suốt) để không còn khung và không cắt chân.
+- Nền: đoạn mở chương có nền sky nhạt, tấm kính nghiêng và 2 vạch Volt/Azur. Các đoạn khác có vệt tốc độ mờ ở góc. Dải navy có vệt Azur mờ.
+- Cập nhật cùng ngày: 2 trang #about và #together dựng lại sát ảnh mẫu, chữ đổi sang tiếng Anh (About Tông Tốc, With Tông Tốc). Logo lớn tách nền từ logo.png (logo-mark-lg.png). Ảnh cận một bàn chân together-foot.webp cắt từ fig7-run-2, không cắt vào dép. Nút có mũi tên như ảnh mẫu. sloplint còn 3 FAIL (nhãn nhỏ phía trên tiêu đề), giữ theo yêu cầu người dùng.
+
+## Phần 10. Sửa lỗi hero, tấm kính và rà lỗi nhỏ (07/12/2026)
+- File index.html người dùng gửi kèm trùng với bản vá cũ trong thư mục "Tất cả về Landing Page". Vì vậy chỉ tham khảo cách dựng, còn sửa trên bản hiện tại để giữ 6 chương, ghi chú người nói và phím.
+- Nguyên nhân hộp ảnh ở hero: site.css đặt `.hero__product img { max-width: 780px; margin-left: auto }`, ảnh chỉ phủ 780 px bên phải nên lộ mép dọc và cắt chân sau ở 1920. Cách sửa: từ 960 px trở lên, ảnh nới nền hero-runner-wide.webp (1240×860) phủ kín hero, người chạy ở bên phải, lớp trắng mờ phía trái cho chữ. Dưới 960 px dùng hero-runner-mobile.webp tràn hai mép, mờ dần trên dưới. Thêm sóng trắng ở chân hero.
+- 960 đến 1199 px (máy chiếu 4:3): cột chữ hẹp 380 px, 2 nút xếp dọc, lớp trắng ngắn hơn để dép chân sau không bị đè và không bị nhạt.
+- Nguyên nhân tấm kính méo ở #about: SVG nền dùng `slice` theo chiều cao đoạn. Cách sửa: SVG nằm trong khung tỉ lệ 3:2 cạnh logo, dùng `meet`. #together bỏ SVG, dùng nền gradient theo phần trăm.
+- Ảnh dép nền trắng (product-shot, hs__img, pin) dùng `mix-blend-mode: multiply` để nền trắng của ảnh hoà vào nền xanh nhạt, không còn khung chữ nhật.
+- Điện thoại: dải chương cuộn ngang mờ dần ở hai mép, không còn chữ bị cắt cụt ("Produ…").
+- Nhãn "About Tông Tốc", "With Tông Tốc" và chữ nhấn của 2 tiêu đề đổi từ Azur sang Azur Deep để đạt tương phản (Azur trên nền trắng chỉ 2.96:1).
+- Kiểm tra: check_numbers 424 con số khớp. Audit ở 390, 820, 1024, 1440, 1920 không tràn ngang, không chữ đè, tương phản đạt, phím → đủ 32 điểm dừng, đoạn ghim đổi đủ 4 ảnh. Chụp từng điểm dừng ở 1024, 1280, 1366, 1440, 1536, 1920 và hero ở 960, 1100, 1199, 1200. Tắt JavaScript vẫn đủ nội dung. PDF 28 trang.
+- Còn lại: sloplint 3 FAIL (nhãn nhỏ in hoa phía trên tiêu đề 2 trang thương hiệu, giữ theo ảnh mẫu). Ảnh model gốc độ phân giải thấp (634×510) nên trên màn 1920 hơi mềm. Ảnh phối màu tải lười nên chỉ trống trong ảnh chụp toàn trang, khi cuộn tới thì hiện đủ.

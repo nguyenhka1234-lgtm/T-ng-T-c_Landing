@@ -6,6 +6,8 @@
 /* Hallmark · waive 38ii · Archivo 800 Italic on the display heads and the big figures, font-synthesis none · the Tông Tốc brand kit v3.0 names Archivo 800 Italic uppercase as its only display face */
 /* Hallmark · dismissed 23 · checked: the accent sits on one numeral only, the 508 pairs A-T-A-R result, and the brand kit v3.0 makes Azur Deep the second display tone, so it marks the figure the chapter argues for */
 /* Hallmark · waive 38iii · two-tone heads, navy then azur deep, on every section title · the Tông Tốc brand kit v3.0 sets every headline in these two tones */
+/* Hallmark · waive 54 · the labels "About Tông Tốc" and "With Tông Tốc" stay above the two brand headings because the user asked for these sections to match their mockup exactly */
+/* Hallmark · waive 67 · the two mockup labels are uppercase in the display face as in the user's mockup, untracked */
 /* Hallmark · dismissed 58 · checked with tools/cdp.mjs at 1440 x 900: the page carries a 20-minute group report and the user asked to keep every chapter and figure, so the page total runs long, while the densest 900px window holds 88 words, Vietnamese syllables counted one by one */
 /* Hallmark · answered F15 · one container of 1312px, one column gap below the hero, one primary button style (the Volt pill), one radius per nesting level */
 
