@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T18:41:50.021Z",
+        "reason": "Claude: the three hidden imgs are pinned-section angles (.pin__img data-k 2-4) that crossfade in as each fear scrolls to the centre, verified by tools/cdp.mjs audit"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T18:42:18.286Z",
+        "reason": "Claude: both findings are large display text measured by computed style, hero BUT TOC line 118px/800 at 4.1:1 and chapter numerals .cnum 106px/800 at 3.2:1, WCAG AA large-text threshold 3:1; small text is covered by the contrast check in tools/cdp.mjs audit"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T19:08:14.454Z",
+        "reason": "Claude: 11 static findings on the landing page, each with a real inset the static pass cannot resolve: .fig hairlines have 24px padding below the top rule and 32px beside the desktop rule, the first .stack-figs item drops its rule, navy and chalk sections pad by --sec-y (88 to 176px) inside the gutter, the footer pads 48px under its rule, the gap map and axes borders are chart axes; checked in shots/landing at 390, 820, 1024 and 1440"
+      }
+    ]
+  }
+}
