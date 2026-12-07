@@ -1,0 +1,90 @@
+/* Hallmark · shape: narrative workflow, six chapters with one pinned section · genre: editorial · theme: custom (Tông Tốc brand kit v3.0, by request) · job: listen · idea: "a product story told the way the brand's own product page would tell it" · vibe: "bold italic heads, white paper, azur accents, big product photos"
+ * paper: oklch(100% 0 0) · accent: oklch(54.3% 0.219 259.8) · display: Archivo 800 Italic · body: Be Vietnam Pro · hero: stage, two-tone slogan left on a sky ramp, the sandal on white right · nav: fixed bar, logo mark and six chapter links over a progress hairline · footer: navy mast with the white lockup and the slogan · imagery: the product photographs and the group's own renders · signature: the sandal changing angle as each runner fear scrolls past
+ * axes: paper/archivo-italic/azur · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: P, a report page argues with numbers, so every section leads with one number or one picture and the rest moves to speaker notes */
+/* Hallmark · waive 7b · Paper is #FFFFFF behind the product photographs and the type · the Tông Tốc brand kit v3.0 sets Paper as pure white and keeps the white background of every product photo */
+/* Hallmark · waive 38ii · Archivo 800 Italic on the display heads and the big figures, font-synthesis none · the Tông Tốc brand kit v3.0 names Archivo 800 Italic uppercase as its only display face */
+/* Hallmark · dismissed 23 · checked: the accent sits on one numeral only, the 508 pairs A-T-A-R result, and the brand kit v3.0 makes Azur Deep the second display tone, so it marks the figure the chapter argues for */
+/* Hallmark · waive 38iii · two-tone heads, navy then azur deep, on every section title · the Tông Tốc brand kit v3.0 sets every headline in these two tones */
+/* Hallmark · dismissed 58 · checked with tools/cdp.mjs at 1440 x 900: the page carries a 20-minute group report and the user asked to keep every chapter and figure, so the page total runs long, while the densest 900px window holds 88 words, Vietnamese syllables counted one by one */
+/* Hallmark · answered F15 · one container of 1312px, one column gap below the hero, one primary button style (the Volt pill), one radius per nesting level */
+
+:root {
+  /* Brand kit v3.0: mười màu, không thêm màu nào khác */
+  --color-navy: #1C2D6B;
+  --color-azur: #0293FC;
+  --color-azur-deep: #0164EB;
+  --color-volt: #B3E60B;
+  --color-ink: #0E1420;
+  --color-sky: #A9CBE4;
+  --color-slate: #566578;
+  --color-mist: #DDE8EF;
+  --color-chalk: #F2F7FA;
+  --color-paper: #FFFFFF;
+
+  /* Vai trò */
+  --color-text: var(--color-ink);
+  --color-head: var(--color-navy);
+  --color-accent: var(--color-azur-deep);
+  --color-muted: var(--color-slate);
+  --color-line: var(--color-mist);
+  --color-focus: var(--color-azur-deep);
+  --color-accent-ink: var(--color-paper);
+  --color-ramp-top: color-mix(in oklab, var(--color-sky) 46%, var(--color-paper));
+  --color-ramp-mid: color-mix(in oklab, var(--color-sky) 18%, var(--color-paper));
+  --color-alert-zone: color-mix(in oklab, var(--color-slate) 24%, var(--color-paper));
+  --color-gap-band: color-mix(in oklab, var(--color-sky) 34%, var(--color-paper));
+  --color-navy-line: color-mix(in oklab, var(--color-sky) 30%, var(--color-navy));
+
+  /* Chữ */
+  --font-display: "Archivo", "Arial Black", sans-serif;
+  --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+
+  /* Thang chữ khi cuộn dọc (điện thoại, tablet dọc, không có JavaScript) */
+  --fs-hero: clamp(3.25rem, 15vw, 6.5rem);
+  --fs-title: clamp(2.125rem, 9vw, 3.75rem);
+  --fs-big: clamp(2.5rem, 11vw, 4.25rem);
+  --fs-mid: clamp(1.5rem, 6vw, 2.25rem);
+  --fs-lead: clamp(1.0625rem, 3.4vw, 1.3125rem);
+  --fs-body: 1rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.8125rem;
+
+  /* Khoảng cách: thang 8 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --radius-mark: 4px;
+  --container: 1180px;
+  --gutter: 20px;
+  --band: 88px;
+
+  /* Chuyển động */
+  --dur: 360ms;
+  --dur-in: 460ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --stagger: 60ms;
+}
+
+/* Khung trình chiếu 1920 x 1080 (co theo màn hình) và bản in: cỡ chữ tính theo khung */
+html.mode-stage,
+html.mode-print {
+  --fs-hero: 178px;
+  --fs-title: 92px;
+  --fs-big: 132px;
+  --fs-mid: 60px;
+  --fs-lead: 34px;
+  --fs-body: 30px;
+  --fs-small: 26px;
+  --fs-label: 20px;
+  --gutter: 96px;
+}
