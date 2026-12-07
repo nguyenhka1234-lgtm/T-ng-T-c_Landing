@@ -490,7 +490,7 @@ Trang đã dựng xong tại thư mục này. Những điểm khác so với Ph�
 | 02 Market | `runners`, `fears`, `concepts` | S5, S6, S7 | 38.2% khổng lồ và thang giá log. 4 nỗi sợ là chấm trên thang 1–5. Thanh điểm 5 concept cạnh bản đồ khoảng trống |
 | 03 Proof | `tested`, `price`, `promises` | S8, S9, S10 | 3 số liền dòng và dòng chảy A-T-A-R (508 lớn, màu Azur Deep). NPV theo giá dạng thanh hai phía. Bảng 6 thông số |
 | 04 Product | `design`, `anatomy`, `road-test` | S11, S12, S13 | Ảnh dép và các hàng trước/sau. Ảnh có số chú thích 7 bộ phận. Dải 3 ảnh chạy bộ tràn viền (ảnh minh họa). Ảnh hộp |
-| 05 Launch | `fear-promise`, `mix`, `big-idea`, `roadmap` | S14, S15, S16 | Đoạn ghim đổi góc ảnh theo 4 nỗi sợ. 3 chữ lớn Price, Place, Promotion. Dải navy big idea với thước 26 tuần. 4 mục tiêu A-T-A-R và Gantt |
+| 05 Launch | `strategy`, `fear-promise`, `mix`, `big-idea`, `roadmap` | S14, S15, S16 | Đoạn ghim đổi góc ảnh theo 4 nỗi sợ. 3 chữ lớn Price, Place, Promotion. Dải navy big idea với thước 26 tuần. 4 mục tiêu A-T-A-R và Gantt |
 | 06 Control | `market-test`, `watch`, `budget` | S17, S18, S19 | 3 đợt thử trên đường thời gian. Go, Adjust, Stop có vạch màu phía trên. 5 chỉ số dạng bullet. Thanh ngân sách 240 triệu. CAC, chi phí marketing mỗi đôi, ROMI |
 | Kết | `close` | S20 | Nền navy, 3 ý rút ra, 6 thành viên và MSSV, nút "Back to top" |
 
@@ -534,3 +534,27 @@ Trang đã dựng xong tại thư mục này. Những điểm khác so với Ph�
 - Ảnh chạy bộ là ảnh minh họa, đã ghi trong dòng nguồn.
 - Thông điệp IMC trên trang đổi dấu "–" thành dấu chấm, cần nhóm xác nhận.
 - Chưa đưa lên mạng vì trang có MSSV. Chỉ đăng khi nhóm yêu cầu.
+- Trang đã đưa lên GitHub Pages theo yêu cầu của người dùng (07/12/2026).
+
+## Phần 7. Cập nhật theo góp ý của Tường Vi và Kiệt (07/12/2026)
+
+| Góp ý | Quyết định | Lý do |
+|---|---|---|
+| Tường Vi: bối cảnh 3 môi trường, SWOT kết hợp SO, ST, WO, WT, STP | Áp dụng. Thêm đoạn `strategy` "Where we play. How we win." ở đầu chương 05: khách hàng 18 đến 35 tuổi tại TP.HCM và Hà Nội, Gen Z và Gen Y trước, Gen X sau, concentrated marketing, 4 chiến lược SWOT. Điểm mạnh, yếu, cơ hội, thách thức nằm trong ghi chú người nói | Trang chưa có phần phân tích tình hình và STP, đây là bước nối giữa sản phẩm và 4Ps |
+| Tường Vi: điểm mạnh "quai hậu Velcro, lớp lót TPE" | Không dùng. Thay bằng quai gót xoay, đế nhiều lớp, giá tầm trung | Đây là thiết kế cũ, mẫu cuối là dép sục quai gót xoay |
+| Tường Vi: mục tiêu bán 10.000 đôi năm đầu, 500 người dùng thử, mua lại 10% | Không dùng | Lệch A-T-A-R của báo cáo (508 đôi năm 1, trial 14,3%, repeat 19,9%) |
+| Tường Vi: khách hàng chạy cự ly 10 đến 42 km | Không dùng | Báo cáo sau khảo sát 95 phiếu ghi 5 đến 10 km |
+| Tường Vi: thông điệp định vị "Dép chạy đường dài, thoáng chân, vững bước" | Không dùng | Chính Tường Vi đánh dấu cần sửa, và khác thông điệp IMC đã chốt |
+| Kiệt: bảng 7 bộ phận, độ cứng, độ dày | Áp dụng. Đoạn `anatomy` hiện độ cứng dưới vật liệu. Độ dày nằm trong ghi chú người nói để màn hình không quá 91 chữ | Khớp Bảng thông số của báo cáo (3.4.4) |
+| Kiệt: cách đạt từng chỉ số A-T-A-R | Áp dụng vào ghi chú người nói của `roadmap` | Số khớp trang. Chi tiết thuộc lời nói, không cần thêm chữ trên màn hình |
+| Kiệt: Gantt 10 hoạt động | Không dùng | Ra mắt tháng 9, kết thúc tháng 11 và thiếu 3 đợt thử thị trường, lệch Bảng 7 và Bảng 60 (ra mắt tháng 10, đánh giá tháng 12) |
+
+Kiểm tra sau khi sửa: check_numbers 477 con số khớp, sloplint 0 FAIL 0 WARN, audit 5 cỡ màn hình không tràn, không chữ đè, tắt JavaScript vẫn đủ nội dung, PDF 24 trang. Màn hình nhiều chữ nhất 91 chữ (anatomy và strategy).
+
+Báo cáo .docx chưa có phần A đến C1 (phân tích tình hình, SWOT, STP). Dòng nguồn của đoạn `strategy` ghi "Phase 5 situation analysis, SWOT and STP", nên khi ghép phần này vào báo cáo cần giữ đúng các ý trên.
+
+## Phần 8. Hero thương hiệu và dải phối màu (07/12/2026)
+- Theo brief "Brief_dong_bo_thiet_ke_landing_page_Tong_Toc.docx": header có chữ TÔNG TỐC, hero xếp logo mark, wordmark, slogan, câu mô tả, 2 nút, ảnh model bên phải.
+- Ghép landing-brand.css và hero-runner.webp của patch vào bản hiện tại (không chép đè index.html cũ của patch).
+- Thêm dải 4 phối màu (cắt từ oke2.png) cuối đoạn design, ghi rõ là concept chưa kiểm chứng với runner.
+- Bản trước khi sửa lưu ở _backup-2026-12-07.

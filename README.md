@@ -50,7 +50,7 @@ Trang cuộn dọc kể câu chuyện Tông Tốc ONE từ ý tưởng tới ra 
 - Tắt JavaScript trang vẫn đọc đủ từ trên xuống (chỉ mất các hiệu ứng, phím tắt, ghi chú và đồng hồ).
 
 ## Sửa nội dung
-- Mỗi đoạn là một khối `<section class="beat" id="...">` trong `index.html`. Thứ tự: `top` (mở đầu), `ideas`, `charter`, `runners`, `fears`, `concepts`, `tested`, `price`, `promises`, `design`, `anatomy`, `road-test`, `fear-promise`, `mix`, `big-idea`, `roadmap`, `market-test`, `watch`, `budget`, `close`.
+- Mỗi đoạn là một khối `<section class="beat" id="...">` trong `index.html`. Thứ tự: `top` (mở đầu), `ideas`, `charter`, `runners`, `fears`, `concepts`, `tested`, `price`, `promises`, `design`, `anatomy`, `road-test`, `strategy`, `fear-promise`, `mix`, `big-idea`, `roadmap`, `market-test`, `watch`, `budget`, `close`.
 - Ghi chú người nói của đoạn nằm trong `<aside class="notes">` ngay trong đoạn đó.
 - Số của biểu đồ ghi trong thuộc tính `style`, ví dụ `style="--v:4.20"`, ngay cạnh con số in ra. Sửa số thì sửa cả hai chỗ, rồi chạy kiểm tra số liệu (bên dưới).
 - Màu và font nằm ở `assets/css/tokens.css`, chỉ gồm 10 màu của brand kit. Không thêm màu mới.
@@ -74,7 +74,7 @@ Trang cuộn dọc kể câu chuyện Tông Tốc ONE từ ý tưởng tới ra 
 ## Cấu trúc
 
 ```
-index.html                 trang cuộn dọc, 20 đoạn và ghi chú người nói
+index.html                 trang cuộn dọc, 21 đoạn và ghi chú người nói
 slides.html                bộ slide 20 trang bản cũ (dự phòng)
 assets/css/tokens.css      màu, font, khoảng cách (brand kit v3.0), dùng chung cho hai bản
 assets/css/fonts.css       font nhúng sẵn (Archivo, Be Vietnam Pro, giấy phép OFL)

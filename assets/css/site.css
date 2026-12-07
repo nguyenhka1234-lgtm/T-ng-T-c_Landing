@@ -330,6 +330,9 @@ p { text-wrap: pretty; }
 .pn { font-weight: 700; color: var(--color-accent); font-variant-numeric: tabular-nums; }
 .parts b { font-size: var(--t-body-l); color: var(--color-head); }
 .mat { text-align: right; color: var(--color-muted); }
+.mat i { display: block; font-style: normal; font-size: var(--t-cap); font-variant-numeric: tabular-nums; }
+.parts--tows li { grid-template-columns: 2.6em minmax(0, 1fr); }
+.parts--tows b { font-weight: 500; }
 .details { display: flex; justify-content: center; gap: var(--space-6); align-self: center; }
 .details img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; }
 .details figcaption { margin-top: var(--space-3); font-size: var(--t-cap); color: var(--color-muted); text-align: center; }
@@ -620,3 +623,9 @@ p { text-wrap: pretty; }
   .pin__step + .pin__step { margin-top: var(--space-5) !important; }
   .reel { overflow: visible; }
 }
+.mega--fit { font-size: clamp(3.5rem, 7.2vw, 7.5rem); white-space: nowrap; margin-bottom: var(--space-4); }
+.colorways { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.colorways img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 632; object-fit: cover; border-radius: 4px; }
+.colorways span { display: block; margin-top: var(--space-2); font-size: var(--t-cap); color: var(--color-ink); }
+@media (max-width: 719px) { .colorways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.reel img { height: auto; object-fit: contain; }
