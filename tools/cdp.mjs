@@ -186,7 +186,7 @@ const CONTRAST = `(() => {
 const OVERFLOW = `(() => {
   const W = innerWidth;
   const bad = [...document.querySelectorAll('body *')].filter((el) => {
-    if (el.closest('.gantt-wrap, .reel, .nav nav, .notes, .notes-panel, .visually-hidden')) return false;
+    if (el.closest('.gantt-wrap, .hoq-wrap, .reel, .nav nav, .notes, .notes-panel, .visually-hidden')) return false;
     const st = getComputedStyle(el);
     if (st.position === 'fixed' || st.display === 'none') return false;
     const r = el.getBoundingClientRect();

@@ -71,7 +71,8 @@ model.add(norm(f"{M.TARGET[0]:,}"))
 # 3.5 là số mục của báo cáo (Section 3.5.1), MSSV của thành viên
 page = (ROOT / "index.html").read_text(encoding="utf-8")
 ids = set(re.findall(r"<span>(\d{8})</span>", page))
-layout = {f"{i:02d}" for i in range(1, 21)} | {str(i) for i in range(1, 21)} | {"3.5"}
+# 3.0–4.5 là nhãn trục của biểu đồ khoảng cách Goya, 9/3/1 là thang điểm quan hệ của House of Quality
+layout = {f"{i:02d}" for i in range(1, 21)} | {str(i) for i in range(1, 21)} | {"3.5", "3.0", "4.0", "4.5"}
 
 problems, total, counts = [], 0, {}
 
@@ -167,6 +168,27 @@ lo, hi = math.log10(200_000), math.log10(8_000_000)
 for price, pp in [(249_000, "0.0594"), (349_000, "0.1509"), (1_099_000, "0.4619"), (3_500_000, "0.7759"), (6_400_000, "0.9395")]:
     if abs((math.log10(price) - lo) / (hi - lo) - float(pp)) > 5e-4 or f"--p:{pp}" not in html:
         problems.append(f"thang giá: vị trí {pp} của {price} sai")
+
+# ---------- House of Quality: importance = tổng (trọng số × 9/3/1) theo cột, khớp Bảng 40
+hoq = re.search(r'<table class="hoq__m">(.*?)</table>', html, flags=re.S).group(1)
+imp = [0.0] * 6
+for w, cells in re.findall(r'<tr data-w="([\d.]+)">.*?</th><td class="hoq__w">[\d.]+</td>(.*?)</tr>', hoq, flags=re.S):
+    tds = re.findall(r"<td>(.*?)</td>", cells)
+    for k, td in enumerate(tds):
+        r = re.search(r"rel--(\d)", td)
+        if r:
+            imp[k] += float(w) * int(r.group(1))
+shown = re.findall(r'class="imp[^"]*" style="--v:([\d.]+)"><b>([\d.]+)</b>', hoq)
+if len(shown) != 6:
+    problems.append(f"HoQ: {len(shown)} cột importance")
+for k, (v, b) in enumerate(shown):
+    if f"{imp[k]:.1f}" != b or v != b:
+        problems.append(f"HoQ cột {k + 1}: tính {imp[k]:.2f}, biến {v}, số in {b}")
+gaps = re.findall(r'class="gap" style="--g:([\d.]+); --b:([\d.]+)".*?<b>−([\d.]+)</b><span class="visually-hidden">Goya ([\d.]+), Card B ([\d.]+)</span>', html, flags=re.S)
+for g, b, d, g2, b2 in gaps:
+    if g != g2 or b != b2 or abs(float(g) - float(b) - float(d)) > 1e-9:
+        problems.append(f"Khoảng cách Goya: {g}/{b} lệch nhãn {g2}/{b2} hoặc hiệu {d}")
+covered += [f"HoQ {len(shown)} cột importance", f"khoảng cách Goya {len(gaps)} hàng"]
 
 # ---------- Nguồn 3: Gantt
 gsrc = (SRC / "fig_gantt.py").read_text(encoding="utf-8")

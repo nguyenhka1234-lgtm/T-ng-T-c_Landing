@@ -583,3 +583,10 @@ Báo cáo .docx chưa có phần A đến C1 (phân tích tình hình, SWOT, STP
 - Đầu chương 03 có khoảng dưới ngắn hơn (`head--snug`), số trong chuỗi nhỏ đi một chút để chuỗi nằm trọn một màn hình từ 1280×720 trở lên và không lấn khung ở 1536, 1920.
 - Ghi chú người nói thêm câu đọc chuỗi từ trái sang phải.
 - Kiểm tra: check_numbers 432 con số khớp. Audit 5 khổ không tràn, không chữ đè, 32 điểm dừng. Đo riêng chuỗi ở 960, 1024, 1100, 1280×720, 1366×768, 1440, 1536, 1600, 1920, 2560: vừa khung ngang, còn ít nhất 41 px dưới đáy màn hình, các khối cách nhau ít nhất 11 px. PDF 28 trang, chuỗi ở trang 9.
+
+## Phần 12. House of Quality (2026-12-08)
+- Thêm hai đoạn sau "Promises we can measure", trước chương 04, theo thứ tự báo cáo (3.3.7 Product Protocol rồi 3.3.8 House of Quality). Người nói: Kha.
+- `#quality` "Six needs. Six specs.": ngôi nhà HoQ của Concept 2 theo Bảng 40. Mái SVG (5 cặp tương quan theo đoạn văn sau Bảng 41), ma trận 6 nhu cầu × 6 thông số (chấm 9/3/1), hàng technical importance (thanh, 82.4 nổi bật), hàng target rút gọn. Bảng HTML thật (`table.hoq__m`) để trình đọc màn hình đọc được. Trên điện thoại cuộn ngang trong `.hoq-wrap`.
+- `#quality-gap` "Behind Goya on grip and weight.": phần bên phải của ngôi nhà theo Bảng 41, chấm Goya và Card B trên trục 3.0 đến 4.5, khoảng cách in bên phải, ba việc của Phase 4.
+- `check_numbers.py` tính lại importance từ trọng số và ký hiệu trong HTML, đối chiếu vị trí chấm với khoảng cách. `cdp.mjs audit` bỏ qua khung cuộn `.hoq-wrap` khi xét tràn ngang.
+- Cache-busting `?v=20261208a`.
