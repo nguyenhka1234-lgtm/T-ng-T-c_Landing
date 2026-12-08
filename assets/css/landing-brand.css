@@ -167,8 +167,8 @@
     linear-gradient(105deg, color-mix(in oklab, var(--color-sky) 30%, var(--color-paper)) 40%, color-mix(in oklab, var(--color-sky) 60%, var(--color-paper)) 100%);
 }
 .brand-together__photo { position: relative; margin: 0; }
-/* ảnh chỉ có một bàn chân ở nửa trái: khi khung hẹp lại thì cắt bớt phía phải, không chạm vào dép */
-.brand-together__photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.3; object-fit: cover; object-position: left 62%; }
+/* ảnh dọc, dép ở giữa và hơi lệch phải: cắt bớt phía trên (tất), giữ trọn dép và vũng nước */
+.brand-together__photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.3; object-fit: cover; object-position: center 38%; }
 .brand-together__text { padding-block: var(--space-7); }
 .brand-together .h2--brand { font-size: clamp(2rem, 3.4vw, 3.4rem); }
 .brand-together .h2--brand span { white-space: nowrap; }
@@ -176,7 +176,7 @@
   .brand-together { min-height: min(44.6vw, 760px); display: flex; align-items: center; }
   .brand-together__photo {
     position: absolute; left: 0; top: 0; bottom: 0; width: min(58vw, 1040px); z-index: -1;
-    clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
   }
   .brand-together__photo::after {
     content: ""; position: absolute; inset: 0;
