@@ -167,24 +167,26 @@
     linear-gradient(105deg, color-mix(in oklab, var(--color-sky) 30%, var(--color-paper)) 40%, color-mix(in oklab, var(--color-sky) 60%, var(--color-paper)) 100%);
 }
 .brand-together__photo { position: relative; margin: 0; }
-/* ảnh dọc, dép ở giữa và hơi lệch phải: cắt bớt phía trên (tất), giữ trọn dép và vũng nước */
-.brand-together__photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.3; object-fit: cover; object-position: center 38%; }
+/* ảnh nền rộng (tools/make_together_bg.py): dép ở 42% bên trái, phần phải là vệt tốc độ nối từ nền ảnh */
+.brand-together__photo img { display: block; width: 100%; height: auto; aspect-ratio: 1.3; object-fit: cover; object-position: left 40%; }
 .brand-together__text { padding-block: var(--space-7); }
 .brand-together .h2--brand { font-size: clamp(2rem, 3.4vw, 3.4rem); }
 .brand-together .h2--brand span { white-space: nowrap; }
 @media (min-width: 960px) {
-  .brand-together { min-height: min(44.6vw, 760px); display: flex; align-items: center; }
-  .brand-together__photo {
-    position: absolute; left: 0; top: 0; bottom: 0; width: min(58vw, 1040px); z-index: -1;
-    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
-  }
+  .brand-together { min-height: min(44.6vw, 760px); display: flex; align-items: center; background: var(--color-navy); }
+  .brand-together__photo { position: absolute; inset: 0; z-index: -1; }
+  /* lớp phủ navy phía phải để chữ trắng đủ tương phản, phía trái để nguyên ảnh dép */
   .brand-together__photo::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(100deg, transparent 62%, color-mix(in oklab, var(--color-sky) 55%, transparent) 100%);
+    background: linear-gradient(90deg, transparent 38%, color-mix(in oklab, var(--color-navy) 55%, transparent) 54%, color-mix(in oklab, var(--color-navy) 72%, transparent) 100%);
   }
-  .brand-together__photo img { height: 100%; aspect-ratio: auto; }
+  .brand-together__photo img { width: 100%; height: 100%; aspect-ratio: auto; object-position: left 40%; }
   .brand-together__grid { width: 100%; display: grid; grid-template-columns: minmax(0, 0.56fr) minmax(0, 0.44fr); }
   .brand-together__text { grid-column: 2; padding-left: var(--space-5); }
+  .brand-together .kicker { color: var(--color-sky); }
+  .brand-together .h2--brand span { color: var(--color-paper); }
+  .brand-together .h2--brand .ac { color: var(--color-volt); }
+  .brand-together .brand-copy { color: var(--color-paper); }
 }
 
 /* ---------- Nền các chương: vệt tốc độ mờ, đoạn mở chương có tấm kính nghiêng ---------- */
